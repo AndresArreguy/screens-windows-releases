@@ -1,24 +1,27 @@
-# Screens 0.1.0 — Windows MVP
+# Screens 0.1.1 — Windows
 
-First Windows build of the Screens port (Churchfront Screens, Apache-2.0).
+Second Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.1 adds the Bible tab,
+P1 authoring tools, the logo layer and the final MVP fixes on top of 0.1.0.
 
 ## Install
 
-Download `Screens_0.1.0_x64-setup.exe` and run it. Per-user install (no admin), offline WebView2
+Download `Screens_0.1.1_x64-setup.exe` and run it. Per-user install (no admin), offline WebView2
 included, Start-menu shortcut, and the library survives uninstall. The library defaults to
 `%LOCALAPPDATA%\Screens\Library`; another folder can be chosen from the Library panel.
 
-## In this build
+## New since 0.1.0
 
-- Songs from pasted lyrics, edit as text, rename/delete.
-- Service order: create a playlist, add songs, reorder, run.
-- Show mode: slide grid, next/previous, next/previous item, blackout, clear bar, service strip.
-- Audience output on a projector or second monitor, with dissolve.
-- Image and video backgrounds from the media bin (H.264/MP4 recommended).
-- Stage display: current/next text, notes, clock.
-- KJV Bible (JSON): reference lookup, verse preview, Make slides, Add to service, Show now.
-- Library backups/restore, read-only protection, error bar, monitor replug/poll.
-- Installer with offline WebView2.
+- **Bible tab** (Service | Library | Media | Bible): book autocomplete, chapter and verse selectors,
+  verse preview; click a verse to project it directly, Next/Prev moves verse by verse. **No saved
+  presentation, no slides to manage, no playlist.**
+- **Scripture theme** seeded (76 pt, centred, `#090E14`); existing libraries get it on open.
+- **Theme controls:** toolbar Theme sheet for size, weight, colour, alignment, uppercase, shadow.
+- **Bulk .txt import:** one song per text file from a folder.
+- **Group letters** C/V/B/P/T/E/I and **Ctrl+↑/↓** item jumps.
+- **Logo layer:** Set as logo in the media bin; F6 shows it over the background.
+- Live preview pane and output multiview; monitor replug/poll and output suspension events.
+- Fixes: media server 404, video painting over the lyrics, Show now in the Bible, library
+  open/restore, edit-as-text commands, live operator sync and the clock.
 
 ## Known limitations
 
@@ -33,7 +36,7 @@ included, Start-menu shortcut, and the library survives uninstall. The library d
 ## SHA-256
 
 ```
-c5a9e0ccaf82fd3b19f535fd8105ff9118af38665b901c190e5fe1dbd2322413  Screens_0.1.0_x64-setup.exe
+1e12043b786acea6ffdd9408c20051ef29fa6c459c2f331d98af7914845eaf30  Screens_0.1.1_x64-setup.exe
 ```
 
 ## License and trademarks

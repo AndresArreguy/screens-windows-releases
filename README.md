@@ -11,7 +11,7 @@ Open the latest release:
 
 **https://github.com/AndresArreguy/screens-windows-releases/releases/latest**
 
-Download `Screens_0.1.0_x64-setup.exe` (about 289 MB: it includes the offline WebView2 runtime).
+Download `Screens_0.1.1_x64-setup.exe` (about 289 MB: it includes the offline WebView2 runtime).
 
 The installer is per-user (no administrator password), creates a Start-menu shortcut, and keeps the
 library when uninstalled. The library defaults to `%LOCALAPPDATA%\Screens\Library`; the app can open
@@ -30,11 +30,12 @@ The expected checksum is in `SHA256.txt` and in the release notes.
 The installer is **not code-signed**, so Windows may show *"Windows protected your PC"*. Choose
 **More info → Run anyway**. A code-signing certificate removes this warning in a future release.
 
-## In 0.1.0
+## In 0.1.1
 
 Songs from lyrics, service order, Show mode, audience output on a projector/second monitor, image
-and video backgrounds, stage display, KJV Bible (JSON) with Show now, backups/restore, monitor
-replug, and an offline-WebView2 installer.
+and video backgrounds, stage display, KJV Bible tab with book/chapter/verse pickers and direct live
+projection (no saved slides), Scripture theme, theme controls, bulk .txt song import, logo/F6,
+backups/restore, monitor replug, and an offline-WebView2 installer.
 
 Not in this build: object editor, looks/canvases, macros, lower thirds, NDI, DeckLink, MIDI,
 ProPresenter API, streaming, remote control, the Claude connector, and Mac library import.
