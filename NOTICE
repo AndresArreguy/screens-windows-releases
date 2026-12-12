@@ -1,0 +1,30 @@
+Screens for Windows
+A Windows port of Churchfront Screens
+
+Copyright 2026 Churchfront LLC (upstream: github.com/Churchfront/churchfront-screens)
+Copyright 2026 the contributors of this port
+
+This product includes software developed by Churchfront LLC and licensed under
+the Apache License, Version 2.0. This port is a derivative work: the application
+logic and UI are translated from Swift/SwiftUI to Rust and React/TypeScript.
+Files derived from the upstream project keep their upstream structure and names;
+the translation and every behavioural change are recorded in this repository's
+git history and changelog.
+
+"Churchfront" is a registered trademark of Churchfront LLC. The Apache 2.0
+license does not grant permission to use it (section 6). This project is not
+affiliated with, endorsed by or sponsored by Churchfront LLC, and the shipped
+app does not use the Churchfront name or marks.
+
+This product includes the King James Version of the Bible
+(Resources/Bibles/KJV.json, from github.com/thiagobodruk/bible, en_kjv.json).
+The text is in the public domain in most countries. In the United Kingdom,
+rights in the King James Version are vested in the Crown and administered by
+Cambridge University Press; check those terms before distributing it there.
+
+The Figtree typeface is bundled under the SIL Open Font License 1.1.
+
+NDI is a registered trademark of Vizrt NDI AB. Blackmagic, DeckLink and Desktop
+Video are trademarks of Blackmagic Design. ProPresenter is a registered
+trademark of Renewed Vision, LLC. Other product names are trademarks of their
+owners and are used only to describe compatibility.
