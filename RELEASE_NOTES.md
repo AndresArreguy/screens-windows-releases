@@ -1,27 +1,29 @@
-# Screens 0.1.3 — Windows
+# Screens 0.1.4 — Windows
 
-Fourth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.3 bundles the
-Spanish Bibles and adds the translation selector.
+Fifth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.4 adds the startup
+update notice.
 
 ## Install
 
-Download `Screens_0.1.3_x64-setup.exe` and run it. Per-user install (no admin), offline WebView2
+Download `Screens_0.1.4_x64-setup.exe` and run it. Per-user install (no admin), offline WebView2
 included, Start-menu shortcut, and the library survives uninstall.
 
-## New since 0.1.2
+## New since 0.1.3
 
-- **Spanish Bibles bundled:** LBLA, NBLA, NTV, NVI (Español, América Latina), RVA2015, RVC,
-  RVR1960 and TLA, alongside the KJV.
-- **Bible translation selector** in the Bible tab; the choice is remembered for the next launch.
-- Verse-by-verse navigation, highlighted live verse and direct projection (no saved slides) work
-  with every bundled translation.
-- 0.1.2 improvements: per-slide media backgrounds, "Use for this presentation" in the theme sheet.
+- **Update notice on launch:** the operator checks the public releases page once per start. When a
+  newer version exists, a banner shows **Screens X.Y.Z is available** with **Download** (opens the
+  release page) and **Later** (hides it for that version). It never blocks the app, never appears
+  on the audience/stage windows, and is silent when offline or rate-limited.
+- This is a notice, not an auto-installer: the operator downloads and runs the new setup.
+- 0.1.3 content remains: KJV + LBLA, NBLA, NTV, NVI (Español, América Latina), RVA2015, RVC,
+  RVR1960 and TLA, translation selector, verse navigation, per-slide media backgrounds and the
+  theme-for-presentation control.
 
 ### Translation copyrights
 
-The Spanish texts are not covered by this project's Apache-2.0 license. They are bundled for this
-church build with the operator's permission; the copyright notices are in `NOTICE` (installed with
-the app). Do not redistribute this installer outside the permission you have for those texts.
+The Spanish texts are not covered by this project's Apache-2.0 license; they are bundled for this
+church build with the operator's permission. Copyright notices are in `NOTICE`, installed with the
+app. Do not redistribute this installer outside the permission you have for those texts.
 
 ## Known limitations
 
@@ -35,7 +37,7 @@ the app). Do not redistribute this installer outside the permission you have for
 ## SHA-256
 
 ```
-2e10b1c513202163b21ca20cb535e20dd0ce606f68e217f157de949b372070dc  Screens_0.1.3_x64-setup.exe
+551c2e9f0a22710af1f6141fa0dd489709fa7fb2862e63f38880920986bd6491  Screens_0.1.4_x64-setup.exe
 ```
 
 ## License and trademarks
