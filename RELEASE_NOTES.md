@@ -1,32 +1,38 @@
-# Screens 0.1.6 — Windows
+# Screens 0.1.7 — Windows
 
-Seventh Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.6 makes the
-Bible tab work in Spanish the way it should.
+Eighth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.7 makes accented
+Spanish book names usable and adds a single reference field.
 
-## Bible references
+## Accented book names
 
-- **Spanish book names resolve**, with or without accents: `Génesis`, `Genesis`, `Salmos`, `Juan`
-  and the RVR1960 spelling `S. Juan` all find the active Spanish text.
-- **English aliases work against Spanish translations**: `jn`, `ps`, `1cor` resolve by the
-  canonical book order, so `jn 3:16` with RVR1960 previews `S. Juan 3:16` instead of saying there
-  is no book called `jn`.
-- The **placeholder and the no-book example follow the active translation** (`Juan, o Jn` instead
-  of `John, or jn`).
-- The Rust parser has the same accent folding, `S.` handling and canonical fallback; this also
-  fixes `bible_lookup` when a Spanish reference is typed directly.
+The reference parser accepted only ASCII letters in the book part, so `Génesis`, `Éxodo`,
+`Levítico`, `Números` and every other accented name was refused before the book lookup ran. That
+is why a Spanish name looked valid in the picker but the preview said the reference could not be
+read.
 
-## Typed chapter and verse
+- `is_book_name` now accepts Unicode letters and combining accents.
+- `book_index` folds accents, so `Genesis` and `Génesis` find the same book; the RVR1960 `S. Juan`
+  honorific is optional when typing.
+- English aliases (`jn`, `ps`, `1cor`) still resolve against a Spanish text by canonical book
+  position.
+- The displayed names keep their accents; the matching ignores them.
 
-- **Chapter, From and To are text inputs now**, not dropdowns. The operator can type, erase and
-  retype in place; an empty field keeps the current valid preview, and blur/Enter clamps values
-  to the chapter or verse count (for example, 99 in John becomes 3 chapters / 36 verses).
-- From and To still cannot cross: the field that moved wins and the other follows.
+## Reference field
+
+- Type or paste a complete reference: `Juan 3:16-18`, `jn 3:16`, `Génesis 1:1`, or `Juan 3` for a
+  whole chapter.
+- Press Enter or leave the field; Book, Chapter, From and To move together and the preview loads.
+- A one-chapter book reads `Judas 3` as verse 3, as the Rust parser does.
+- A reference that cannot be read (unknown book, chapter or verse out of range) says why and
+  leaves the pickers where they were.
+- The field follows the pickers when you change them by hand.
 
 ## Also in this build
 
-- 0.1.5's single-monitor fix: a saved output on the operator monitor stays hidden at startup, the
-  windowed **Test on this PC** preview, and the `Ctrl+Alt+Shift+H` hide-all shortcut.
-- 0.1.4's startup update notice and 0.1.3's KJV + eight Spanish translations with the selector.
+- 0.1.6: text inputs for Chapter/From/To (type, erase, retype).
+- 0.1.5: saved outputs on the operator monitor stay hidden at startup, windowed **Test on this
+  PC**, and `Ctrl+Alt+Shift+H` hides all outputs.
+- 0.1.4: startup update notice. 0.1.3: KJV + eight Spanish translations with the selector.
 
 ### Translation copyrights
 
@@ -36,7 +42,7 @@ app. Do not redistribute this installer outside the permission you have for thos
 
 ## Install
 
-Run `Screens_0.1.6_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
+Run `Screens_0.1.7_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
 library survives uninstall.
 
 - The installer is unsigned: Windows SmartScreen may show "Windows protected your PC"; choose
@@ -47,7 +53,7 @@ library survives uninstall.
 ## SHA-256
 
 ```
-52970325449b387815f96371f3a4fe7464571d043836e6ef89a5964b1e8c96ae  Screens_0.1.6_x64-setup.exe
+cdd035ba2aafa2774e4012cb645708990f672098a8318a5f01dd68d60c4f7ff4  Screens_0.1.7_x64-setup.exe
 ```
 
 ## License and trademarks
