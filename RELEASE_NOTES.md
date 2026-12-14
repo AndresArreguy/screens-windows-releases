@@ -1,30 +1,32 @@
-# Screens 0.1.5 — Windows
+# Screens 0.1.6 — Windows
 
-Sixth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.5 fixes the
-single-monitor black overlay that could cover the operator at launch.
+Seventh Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.6 makes the
+Bible tab work in Spanish the way it should.
 
-## The fix
+## Bible references
 
-- **A saved output on the operator monitor no longer opens at startup.** If a screen was assigned
-  to the only monitor while testing, the output stays hidden (the assignment is kept), so the
-  workspace is never covered by a fullscreen black window with no title bar.
-- **Assigning the operator monitor is refused** with a sentence that points to the new test path.
-  Assign a projector to put a screen on air.
-- **Test on this PC** (Screens panel, per screen) opens the real output renderer in a normal,
-  closable 960x540 window on the operator monitor. It writes no assignment and does not touch the
-  library. It is refused while that screen is on air on another connected monitor.
-- Closing an output window now hides it instead of destroying its webview, so the test window can
-  be reopened immediately.
-- **Ctrl+Alt+Shift+H** hides every output without changing assignments: an escape hatch if an
-  output is ever in the way. The operator keeps the keyboard by design.
-- A screen assigned to the operator monitor stays saved but is not placed automatically after a
-  replug either; the assignment is only useful once it points at a second monitor.
+- **Spanish book names resolve**, with or without accents: `Génesis`, `Genesis`, `Salmos`, `Juan`
+  and the RVR1960 spelling `S. Juan` all find the active Spanish text.
+- **English aliases work against Spanish translations**: `jn`, `ps`, `1cor` resolve by the
+  canonical book order, so `jn 3:16` with RVR1960 previews `S. Juan 3:16` instead of saying there
+  is no book called `jn`.
+- The **placeholder and the no-book example follow the active translation** (`Juan, o Jn` instead
+  of `John, or jn`).
+- The Rust parser has the same accent folding, `S.` handling and canonical fallback; this also
+  fixes `bible_lookup` when a Spanish reference is typed directly.
+
+## Typed chapter and verse
+
+- **Chapter, From and To are text inputs now**, not dropdowns. The operator can type, erase and
+  retype in place; an empty field keeps the current valid preview, and blur/Enter clamps values
+  to the chapter or verse count (for example, 99 in John becomes 3 chapters / 36 verses).
+- From and To still cannot cross: the field that moved wins and the other follows.
 
 ## Also in this build
 
-- 0.1.4's startup update notice: a newer public release shows a Download/Later banner.
-- 0.1.3's Bible content and translation selector remain: KJV plus LBLA, NBLA, NTV, NVI
-  (Español, América Latina), RVA2015, RVC, RVR1960 and TLA.
+- 0.1.5's single-monitor fix: a saved output on the operator monitor stays hidden at startup, the
+  windowed **Test on this PC** preview, and the `Ctrl+Alt+Shift+H` hide-all shortcut.
+- 0.1.4's startup update notice and 0.1.3's KJV + eight Spanish translations with the selector.
 
 ### Translation copyrights
 
@@ -34,7 +36,7 @@ app. Do not redistribute this installer outside the permission you have for thos
 
 ## Install
 
-Run `Screens_0.1.5_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
+Run `Screens_0.1.6_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
 library survives uninstall.
 
 - The installer is unsigned: Windows SmartScreen may show "Windows protected your PC"; choose
@@ -45,7 +47,7 @@ library survives uninstall.
 ## SHA-256
 
 ```
-3f0610899fde3bc8f0214902def891ec58c105a5e1500f997355625b12aca4a9  Screens_0.1.5_x64-setup.exe
+52970325449b387815f96371f3a4fe7464571d043836e6ef89a5964b1e8c96ae  Screens_0.1.6_x64-setup.exe
 ```
 
 ## License and trademarks
