@@ -1,34 +1,31 @@
-# Screens 0.1.7 — Windows
+# Screens 0.1.8 — Windows
 
-Eighth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.7 makes accented
-Spanish book names usable and adds a single reference field.
+Ninth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.8 is a maintenance
+build on top of 0.1.7: the app features are the same, with two fixes and the QA/CI groundwork.
 
-## Accented book names
+## Closing the window exits
 
-The reference parser accepted only ASCII letters in the book part, so `Génesis`, `Éxodo`,
-`Levítico`, `Números` and every other accented name was refused before the book lookup ran. That
-is why a Spanish name looked valid in the picker but the preview said the reference could not be
-read.
+- Closing the operator window with the title-bar X now ends the process. The hidden audience and
+  stage windows kept the app alive with no visible window before.
+- The library is flushed before exiting. If the flush fails, the window stays open and the
+  operator bar says why instead of losing the last edit.
 
-- `is_book_name` now accepts Unicode letters and combining accents.
-- `book_index` folds accents, so `Genesis` and `Génesis` find the same book; the RVR1960 `S. Juan`
-  honorific is optional when typing.
-- English aliases (`jn`, `ps`, `1cor`) still resolve against a Spanish text by canonical book
-  position.
-- The displayed names keep their accents; the matching ignores them.
+## Tests and CI
 
-## Reference field
-
-- Type or paste a complete reference: `Juan 3:16-18`, `jn 3:16`, `Génesis 1:1`, or `Juan 3` for a
-  whole chapter.
-- Press Enter or leave the field; Book, Chapter, From and To move together and the preview loads.
-- A one-chapter book reads `Judas 3` as verse 3, as the Rust parser does.
-- A reference that cannot be read (unknown book, chapter or verse out of range) says why and
-  leaves the pickers where they were.
-- The field follows the pickers when you change them by hand.
+- Fixture round-trip tests no longer depend on `core.autocrlf`: `.gitattributes` forces LF.
+- Vitest runs with `NODE_ENV=test`, so a global `NODE_ENV=production` no longer loads the
+  production React build in tests.
+- Two timing-sensitive UI tests wait for the passive effects they assert.
+- Clippy 1.100 is clean across `screens-core` and `src-tauri`.
+- CI on `main` runs `pnpm test`, `pnpm build`, `cargo test -p screens-core` and
+  `cargo clippy --all-targets -- -D warnings`.
+- QA deliverables in the source repository: manual QA matrix, written G3 QA script (clean
+  install, restore, error states, 1366×768, projector replug, 30-slide stress, 2 h soak) and the
+  one-page operator runbook.
 
 ## Also in this build
 
+- 0.1.7: accented Spanish book names and the single reference field.
 - 0.1.6: text inputs for Chapter/From/To (type, erase, retype).
 - 0.1.5: saved outputs on the operator monitor stay hidden at startup, windowed **Test on this
   PC**, and `Ctrl+Alt+Shift+H` hides all outputs.
@@ -42,7 +39,7 @@ app. Do not redistribute this installer outside the permission you have for thos
 
 ## Install
 
-Run `Screens_0.1.7_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
+Run `Screens_0.1.8_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
 library survives uninstall.
 
 - The installer is unsigned: Windows SmartScreen may show "Windows protected your PC"; choose
@@ -53,7 +50,7 @@ library survives uninstall.
 ## SHA-256
 
 ```
-cdd035ba2aafa2774e4012cb645708990f672098a8318a5f01dd68d60c4f7ff4  Screens_0.1.7_x64-setup.exe
+d62e04890906d2a169f19df2896334fa2d48c33fc1c59eddb63d8d8c4a522933  Screens_0.1.8_x64-setup.exe
 ```
 
 ## License and trademarks

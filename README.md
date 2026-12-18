@@ -11,7 +11,7 @@ Open the latest release:
 
 **https://github.com/AndresArreguy/screens-windows-releases/releases/latest**
 
-Download `Screens_0.1.7_x64-setup.exe` (about 289 MB: it includes the offline WebView2 runtime).
+Download `Screens_0.1.8_x64-setup.exe` (about 295 MB: it includes the offline WebView2 runtime).
 
 The installer is per-user (no administrator password), creates a Start-menu shortcut, and keeps the
 library when uninstalled. The library defaults to `%LOCALAPPDATA%\Screens\Library`; the app can open
@@ -20,7 +20,7 @@ another folder from the Library panel.
 ## Verify the download
 
 ```powershell
-certutil -hashfile "Screens_0.1.0_x64-setup.exe" SHA256
+certutil -hashfile "Screens_0.1.8_x64-setup.exe" SHA256
 ```
 
 The expected checksum is in `SHA256.txt` and in the release notes.
@@ -30,7 +30,10 @@ The expected checksum is in `SHA256.txt` and in the release notes.
 The installer is **not code-signed**, so Windows may show *"Windows protected your PC"*. Choose
 **More info → Run anyway**. A code-signing certificate removes this warning in a future release.
 
-## In 0.1.7
+## In 0.1.8
+
+Same features as 0.1.7, plus closing the operator window now exits the process (flushing the
+library first) and reproducible tests/CI on `main`.
 
 Songs from lyrics, service order, Show mode, audience output on a projector/second monitor, image
 and video backgrounds, stage display, Bible tab with book/chapter/verse pickers, verse-by-verse navigation, direct live
