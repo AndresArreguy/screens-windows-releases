@@ -11,7 +11,7 @@ Open the latest release:
 
 **https://github.com/AndresArreguy/screens-windows-releases/releases/latest**
 
-Download `Screens_0.1.9_x64-setup.exe` (about 296 MB: it includes the offline WebView2 runtime).
+Download `Screens_0.1.10_x64-setup.exe` (about 296 MB: it includes the offline WebView2 runtime).
 
 The installer is per-user (no administrator password), creates a Start-menu shortcut, and keeps the
 library when uninstalled. The library defaults to `%LOCALAPPDATA%\Screens\Library`; the app can open
@@ -20,7 +20,7 @@ another folder from the Library panel, and remembers the folder for the next lau
 ## Verify the download
 
 ```powershell
-certutil -hashfile "Screens_0.1.9_x64-setup.exe" SHA256
+certutil -hashfile "Screens_0.1.10_x64-setup.exe" SHA256
 ```
 
 The expected checksum is in `SHA256.txt` and in the release notes.
@@ -30,7 +30,9 @@ The expected checksum is in `SHA256.txt` and in the release notes.
 The installer is **not code-signed**, so Windows may show *"Windows protected your PC"*. Choose
 **More info → Run anyway**. A code-signing certificate removes this warning in a future release.
 
-## In 0.1.9
+## In 0.1.10
+
+0.1.10 has no runtime changes: it adds automated tests for the output multiview. From 0.1.9:
 
 Updates install from the app: **Download now** on the startup banner downloads the new installer,
 verifies its signature, installs it quietly and restarts Screens on the new version. **Change

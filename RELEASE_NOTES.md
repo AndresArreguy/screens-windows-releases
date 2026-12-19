@@ -1,27 +1,22 @@
-# Screens 0.1.9 — Windows
+# Screens 0.1.10 — Windows
 
-Tenth Windows build of the Screens port (Churchfront Screens, Apache-2.0). 0.1.9 brings in-app
-updates and remembers the chosen library folder.
+Eleventh Windows build of the Screens port (Churchfront Screens, Apache-2.0). No runtime changes:
+this build adds automated tests for the operator's output multiview and verifies the in-app update
+path end to end.
 
-## In-app updates
+## In this build
 
-- The startup banner's **Download now** checks the signed update manifest, downloads the installer,
-  verifies its signature, flushes the library and installs quietly; Screens restarts on the new build.
-- No browser and no manual download are needed. This release is the first with the updater built in:
-  future releases install the same way. "Later" still dismisses the notice until the next launch.
-- The installer remains unsigned for Windows SmartScreen; the update signature is a separate check
-  the app performs before running the package.
-
-## Library folder remembered
-
-- **Change folder** in the Library panel now takes effect on the next launch: the chosen folder is
-  saved in `%APPDATA%\com.churchfork.screens\settings.json`, so a library on a USB stick opens
-  cleanly.
-- `--library <path>` on the command line also works. Precedence: `--library` > `SCREENS_LIBRARY` >
-  the remembered folder > `%LOCALAPPDATA%\Screens\Library`.
+- Tests: `src/ui/Multiview.test.tsx` covers the per-screen tiles (PGM/IDLE/OFF), library name and
+  role with window-label fallback, the "No output" empty state (unassigned or cleared slide layer),
+  blackout and the single Program tile.
+- QA: automated gate green on `main` (screens-core, screens lib and contract tests, clippy, 526
+  frontend tests, build, fixture validation); operator layout checked at 1366×768 on 8 views (no
+  horizontal scroll, no clipped controls).
 
 ## Also in this build
 
+- 0.1.9: in-app updates from the startup banner; the chosen library folder is remembered across
+  launches; `--library <path>` on the command line.
 - 0.1.8: closing the operator window ends the process (flushing the library first); reproducible
   tests on Windows; CI on `main`; QA matrix, QA script and operator runbook.
 - 0.1.7: accented Spanish book names and the single reference field.
@@ -38,7 +33,7 @@ app. Do not redistribute this installer outside the permission you have for thos
 
 ## Install
 
-Run `Screens_0.1.9_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
+Run `Screens_0.1.10_x64-setup.exe`. Per-user install (no admin), offline WebView2 included, and the
 library survives uninstall.
 
 - The installer is unsigned: Windows SmartScreen may show "Windows protected your PC"; choose
@@ -49,7 +44,7 @@ library survives uninstall.
 ## SHA-256
 
 ```
-4862fb2f3d24223fef3516579575f67ea30b81c21e2a57bf6462edf44e0dbafe  Screens_0.1.9_x64-setup.exe
+7eee40d422b22bb1f780153a28fd1081bb32215bcf728c9aa8ebd1b0436efda4  Screens_0.1.10_x64-setup.exe
 ```
 
 ## License and trademarks
